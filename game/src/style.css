@@ -13,7 +13,7 @@ body { display: flex; align-items: center; justify-content: center; }
 
 .masthead {
   display: flex; align-items: center; justify-content: space-between;
-  height: 40px; margin: 10px 16px 0;
+  height: 40px; margin: 8px 16px 0;
 }
 .masthead h1 { margin: 0; font-size: 30px; letter-spacing: 2px; }
 .masthead-right { display: flex; align-items: center; gap: 12px; }
@@ -26,14 +26,14 @@ body { display: flex; align-items: center; justify-content: center; }
 #helpButton:hover { background: #e8dcc0; }
 
 .rule-strip {
-  margin: 4px 16px 0; height: 32px; line-height: 32px; font-size: 18px; font-style: italic;
+  margin: 4px 16px 0; height: 48px; line-height: 24px; font-size: 17px; font-style: italic;
   color: #6f675a; border-bottom: 2px solid #d8cdb4;
 }
 
 .board-area { display: flex; gap: 8px; margin: 8px 16px 0; }
 .grid { display: grid; grid-template-columns: 240px 240px; gap: 8px; width: 488px; }
 .card {
-  position: relative; width: 240px; height: 149px; padding: 4px 4px 0;
+  position: relative; width: 240px; height: 143px; padding: 4px 4px 0;
   background: #fffaf0; border: 2px solid #d8cdb4; border-radius: 8px;
   cursor: pointer; text-align: left; font-family: Georgia, serif; color: #26221a;
 }
@@ -41,8 +41,11 @@ body { display: flex; align-items: center; justify-content: center; }
 .card .gloss { margin: 2px 2px 0; font-size: 14px; line-height: 1.25; font-style: italic; color: #26221a; }
 .card:hover { border-color: #8a6d2b; }
 .card:focus-visible { outline: 3px solid #2b5ea7; outline-offset: 1px; }
+/* The keyboard cursor is a dashed gold outline, distinct from the blue
+   selection border, and only appears after keyboard input. */
+.card.kbd-focus { outline: 3px dashed #8a6d2b; outline-offset: 2px; }
 .card.selected { border-color: #2b5ea7; box-shadow: 0 0 0 2px #2b5ea7 inset; }
-.card.filed { opacity: 0.92; }
+.card.filed { opacity: 0.92; cursor: default; }
 .card .stamp {
   position: absolute; top: 8px; right: 8px; transform: rotate(-6deg);
   font-family: system-ui, sans-serif; font-weight: 700; font-size: 13px;
@@ -57,12 +60,13 @@ body { display: flex; align-items: center; justify-content: center; }
 .tickets { display: flex; flex-direction: column; gap: 8px; }
 .ticket {
   display: flex; align-items: center; justify-content: space-between;
-  width: 236px; height: 75px; padding: 6px 12px; cursor: pointer;
+  width: 236px; height: 73px; padding: 6px 12px; cursor: pointer;
   background: #fffaf0; border: 2px solid #d8cdb4; border-radius: 8px;
   font-family: Georgia, serif; color: #26221a; text-align: left;
 }
 .ticket:hover { border-color: #8a6d2b; }
 .ticket.selected { border-color: #2b5ea7; box-shadow: 0 0 0 2px #2b5ea7 inset; }
+.ticket.filed { opacity: 0.75; cursor: default; }
 .ticket .word { font-size: 33px; font-weight: 700; letter-spacing: 1px; }
 .ticket.word-a .word { color: #0f766e; }
 .ticket.word-b .word { color: #b3402a; }
@@ -80,13 +84,13 @@ body { display: flex; align-items: center; justify-content: center; }
 
 .feedback { margin: 10px 2px 0; min-height: 44px; font-size: 16px; line-height: 1.35; }
 .feedback.good { color: #2e7d32; }
-.feedback.warn { color: #9c6a00; }
+.feedback.warn { color: #9c6a00; font-weight: 700; }
 .feedback.hint { color: #6f675a; }
 
-.actions { display: flex; flex-direction: column; gap: 6px; margin-top: 2px; }
+.actions { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
 .actions button {
   font-family: system-ui, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer;
-  padding: 8px 12px; border-radius: 6px; border: 2px solid #26221a; background: #fffaf0; color: #26221a;
+  padding: 7px 12px; border-radius: 6px; border: 2px solid #26221a; background: #fffaf0; color: #26221a;
 }
 .actions button:hover:not(:disabled) { background: #e8dcc0; }
 .actions button:disabled { opacity: 0.4; cursor: default; }
@@ -96,7 +100,7 @@ body { display: flex; align-items: center; justify-content: center; }
 
 .footer {
   display: flex; justify-content: space-between; align-items: center;
-  margin: 12px 16px 0; padding-top: 8px; border-top: 2px solid #d8cdb4;
+  margin: 10px 16px 0; padding-top: 8px; border-top: 2px solid #d8cdb4;
   font-family: system-ui, sans-serif; font-size: 13px; color: #6f675a;
 }
 #pairsLabel { font-weight: 600; color: #26221a; }

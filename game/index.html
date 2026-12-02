@@ -16,14 +16,14 @@
     </div>
   </header>
 
-  <p class="rule-strip">Give each word two different meanings. Use every picture once.</p>
+  <p class="rule-strip">Give each word two different meanings. Use every picture once.<br>One picture fits both words — you choose who gets it.</p>
 
   <main class="board-area">
     <div class="grid" id="cardGrid" role="group" aria-label="Four pictures"></div>
 
     <aside class="side">
       <div class="tickets" id="tickets"></div>
-      <p class="feedback" id="feedback" role="status"></p>
+      <p class="feedback" id="feedback"></p>
       <div class="actions">
         <button id="stampButton" type="button">Stamp pair</button>
         <button id="undoButton" type="button">Undo stamp</button>
@@ -55,9 +55,11 @@
           <figcaption>CRANE · the lifting machine</figcaption>
         </figure>
       </div>
-      <p class="help-example-note">One word, two senses — that is the whole game.</p>
+      <p class="help-example-note">Both pictures are cranes — and this pair is safe. The trap runs the
+      other way: if LIFT takes the machine first, CRANE is stranded.</p>
       <p class="help-keys">Keys: <strong>1 / 2</strong> pick a word · <strong>arrows</strong> move between pictures ·
-      <strong>Space</strong> selects · <strong>Enter</strong> stamps · <strong>Z</strong> undoes · <strong>?</strong> help · <strong>Esc</strong> closes</p>
+      <strong>Space</strong> selects · <strong>Enter</strong> stamps, or advances a solved board · <strong>Z</strong> undoes · <strong>?</strong> help · <strong>Esc</strong> closes</p>
+      <p class="help-keys">Finish an edition with no undos for a clean edition.</p>
       <button id="helpClose" type="button">Close</button>
     </div>
   </div>

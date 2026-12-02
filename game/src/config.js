@@ -1,7 +1,10 @@
-// Every tuning number and colour in one place. The stage is a fixed 768x480
-// logical area; the page scales it to the window, so no rule below depends
-// on the screen size. Colours: warm paper, dark ink, and one stamp colour
-// plus one stamp shape per word, so a stamped pair reads even when shrunk.
+// Stage size, palette and the numbers the game logic shares. Layout lives
+// in style.css and the drawings in draw.js; this file only holds the shared
+// numbers, so a colour here may still be repeated where CSS owns it.
+// The stage is a fixed 768x480 logical area; the page scales it to the
+// window, so no rule below depends on the screen size. Colours: warm paper,
+// dark ink, and one stamp colour plus one stamp shape per word, so a stamped
+// pair reads even when shrunk.
 
 export const STAGE = { width: 768, height: 480 };
 
@@ -15,7 +18,7 @@ export const PALETTE = {
   // Word A (first ticket): round stamp, deep teal.
   wordA: '#0f766e',
   wordASoft: '#d9efe9',
-  // Word B (second ticket): diamond stamp, brick red.
+  // Word B (second ticket): square stamp, brick red.
   wordB: '#b3402a',
   wordBSoft: '#f6ddd6',
   // Selection and feedback.

@@ -7,10 +7,14 @@ Double Booked — a small, original browser word game. Each board gives you two 
 ## Run it
 
 ```sh
-open game/index.html
+node serve.ts
+# then open http://localhost:8080
 ```
 
-Open `game/index.html` in a desktop browser (or serve `game/` with any static server: `node serve.ts`, then open http://localhost:8080). No install, no network.
+Serve `game/` with any static server — the game loads its source as ES
+modules, and browsers block module scripts from `file://`, so opening
+`game/index.html` directly from the disk will not start it. No install, no
+network.
 
 Click a word (or press 1 / 2), click two pictures, then Stamp pair. Arrow keys move between pictures, Space selects, Enter stamps, Z undoes a stamp, ? opens How to Play, Esc closes it. One edition is four boards, two to four minutes, untimed. Screenshot scenes are staged with `?shot=cover|mistake|final&seed=20261203`.
 

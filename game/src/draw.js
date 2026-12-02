@@ -79,14 +79,14 @@ function ring(g, x, y, r, color, width) {
 
 const INK = '#26221a';
 
-// ---- the 48 pictures, one function each ----
+// ---- the pictures, one function each ----
 
 const ART = {
   brass(g) {
     rect(g, 0, 78, 232, 22, '#e8dcc0');
     // Three players: heads above three gold trumpets.
     for (let i = 0; i < 3; i += 1) {
-      const x = 38 + i * 72;
+      const x = 26 + i * 62;
       circle(g, x + 22, 26, 13, '#e8b48c');
       poly(g, [[x + 10, 40], [x + 34, 40], [x + 30, 52], [x + 14, 52]], '#3d5a80');
       line(g, x + 4, 62, x + 44, 62, '#c9971f', 7);
@@ -97,13 +97,11 @@ const ART = {
   },
 
   jewelry(g) {
-    circle(g, 116, 30, 9, '#bfe3f0');
-    poly(g, [[116, 12], [132, 30], [116, 48], [100, 30]], '#d8f0fa');
-    line(g, 116, 12, 116, 2, '#7fb6c9', 2);
-    line(g, 88, 26, 80, 18, '#7fb6c9', 2);
-    line(g, 144, 26, 152, 18, '#7fb6c9', 2);
-    ring(g, 116, 62, 30, '#d4a017', 11);
-    ring(g, 116, 62, 30, '#f2c94c', 5);
+    // A plain gold band: no stone, so the BAND reading is a fair call.
+    ring(g, 116, 56, 34, '#d4a017', 13);
+    ring(g, 116, 56, 34, '#f2c94c', 6);
+    ring(g, 116, 56, 26, '#b8860b', 2);
+    line(g, 60, 90, 172, 90, '#d8cdb4', 3);
   },
 
   boxing(g) {
@@ -145,25 +143,20 @@ const ART = {
     poly(g, [[96, 22], [118, 22], [118, 40], [96, 40]], '#8a5a2b');
   },
 
-  booting(g) {
-    rrect(g, 48, 14, 136, 62, 6, INK);
-    rrect(g, 56, 22, 120, 40, 3, '#123f3a');
-    text(g, 'BOOTING…', 116, 34, 13, '#7fe0c3');
-    rect(g, 66, 48, 100, 7, '#2b5ea7');
-    rect(g, 66, 48, 58, 7, '#7fe0c3');
-    line(g, 116, 76, 116, 88, INK, 5);
-    line(g, 96, 88, 136, 88, INK, 5);
-  },
-
   cartrunk(g) {
-    rrect(g, 36, 34, 160, 40, 12, '#b3402a');
-    poly(g, [[56, 34], [76, 18], [156, 18], [176, 34]], '#b3402a');
-    rrect(g, 82, 22, 68, 12, '#bfe3f0');
-    line(g, 60, 44, 172, 44, '#7e2a1c', 3);
-    rect(g, 42, 50, 18, 9, '#f2c94c');
-    rect(g, 172, 50, 18, 9, '#f2c94c');
-    rrect(g, 102, 56, 28, 12, 2, '#fffaf0');
-    text(g, 'DB-1', 116, 62, 9, INK);
+    // Rear view of a car with the trunk lid open, luggage inside.
+    rrect(g, 36, 40, 160, 34, 12, '#b3402a');
+    poly(g, [[56, 40], [76, 20], [156, 20], [176, 40]], '#b3402a');
+    rrect(g, 82, 24, 68, 12, '#bfe3f0');
+    // The open lid, swung up above the rear.
+    poly(g, [[44, 34], [64, 6], [168, 6], [188, 34]], '#7e2a1c');
+    line(g, 44, 34, 188, 34, '#7e2a1c', 3);
+    // A suitcase sitting in the open trunk.
+    rrect(g, 96, 44, 40, 24, 6, '#2b5ea7');
+    line(g, 96, 52, 136, 52, '#1d426f', 2);
+    rect(g, 108, 38, 16, 6, '#1d426f');
+    rect(g, 42, 56, 18, 9, '#f2c94c');
+    rect(g, 172, 56, 18, 9, '#f2c94c');
     circle(g, 66, 76, 11, INK);
     circle(g, 166, 76, 11, INK);
     circle(g, 66, 76, 5, '#d8cdb4');
@@ -191,23 +184,6 @@ const ART = {
     g.restore();
     poly(g, [[116, 6], [128, 26], [116, 34], [104, 26]], '#f2a541');
     poly(g, [[116, 12], [123, 26], [116, 30], [109, 26]], '#f2c94c');
-  },
-
-  socks(g) {
-    // Two socks, one striped, leaning together.
-    g.save();
-    g.translate(96, 50);
-    g.rotate(0.12);
-    poly(g, [[-16, -34], [16, -34], [16, 8], [34, 20], [28, 34], [-16, 34]], '#b3402a');
-    rect(g, -16, -34, 32, 10, '#fffaf0');
-    rect(g, -16, -12, 32, 6, '#fffaf0');
-    g.restore();
-    g.save();
-    g.translate(146, 52);
-    g.rotate(-0.14);
-    poly(g, [[-16, -34], [16, -34], [16, 8], [34, 20], [28, 34], [-16, 34]], '#2b5ea7');
-    rect(g, -16, -34, 32, 10, '#f2c94c');
-    g.restore();
   },
 
   football(g) {
@@ -245,23 +221,6 @@ const ART = {
     poly(g, [[150, 8], [156, 2], [162, 8]], '#b3402a');
   },
 
-  neck(g) {
-    // A head craning up over a crowd to see.
-    circle(g, 74, 30, 8, '#26221a');
-    circle(g, 116, 26, 8, '#26221a');
-    circle(g, 158, 30, 8, '#26221a');
-    rect(g, 60, 40, 28, 58, '#3d5a80');
-    rect(g, 102, 38, 28, 60, '#7a4a21');
-    rect(g, 144, 40, 28, 58, '#2e7d32');
-    // The craner, neck stretched, head above the crowd.
-    line(g, 196, 88, 196, 52, '#e8b48c', 10);
-    circle(g, 196, 40, 13, '#e8b48c');
-    poly(g, [[183, 40], [196, 24], [209, 40], [204, 30], [188, 30]], '#26221a');
-    circle(g, 200, 38, 2, INK);
-    poly(g, [[182, 88], [210, 88], [206, 66], [186, 66]], '#b3402a');
-    line(g, 196, 52, 214, 34, '#e8b48c', 5);
-  },
-
   towercrane(g) {
     line(g, 60, 92, 60, 14, INK, 5);
     line(g, 72, 92, 72, 14, INK, 5);
@@ -271,7 +230,11 @@ const ART = {
     line(g, 66, 14, 30, 14, '#b3402a', 5);
     rect(g, 22, 8, 18, 12, INK);
     line(g, 176, 14, 176, 52, INK, 2);
-    rect(g, 168, 52, 16, 10, '#e9b949');
+    // A steel beam hanging from the hook, visibly being raised.
+    line(g, 172, 14, 172, 52, INK, 2);
+    line(g, 180, 14, 180, 52, INK, 2);
+    rect(g, 148, 52, 56, 9, '#e9b949');
+    line(g, 176, 46, 176, 52, INK, 2);
     rect(g, 40, 92, 60, 8, INK);
   },
 
@@ -284,17 +247,6 @@ const ART = {
     text(g, '3', 178, 26, 20, INK);
     circle(g, 178, 52, 9, '#f2c94c');
     text(g, '▲', 178, 52, 10, INK);
-  },
-
-  waterspring(g) {
-    poly(g, [[20, 92], [80, 62], [140, 92]], '#8b93a3');
-    poly(g, [[120, 92], [180, 58], [220, 92]], '#7a8194');
-    ellipse(g, 116, 84, 70, 10, '#2b5ea7');
-    ellipse(g, 116, 84, 52, 7, '#7fb6c9');
-    circle(g, 100, 52, 6, '#7fb6c9');
-    circle(g, 116, 40, 7, '#7fb6c9');
-    circle(g, 134, 52, 6, '#7fb6c9');
-    poly(g, [[116, 18], [122, 30], [116, 36], [110, 30]], '#7fb6c9');
   },
 
   springflowers(g) {
@@ -325,35 +277,11 @@ const ART = {
     g.stroke();
   },
 
-  rope(g) {
-    ring(g, 116, 52, 34, '#a9803e', 8);
-    ring(g, 116, 52, 22, '#a9803e', 8);
-    ring(g, 116, 52, 10, '#a9803e', 8);
-    line(g, 150, 52, 178, 30, '#a9803e', 8);
-    circle(g, 180, 28, 6, '#8a6d2b');
-    line(g, 60, 92, 172, 92, '#d8cdb4', 4);
-  },
-
   musicnote(g) {
     for (let i = 0; i < 5; i += 1) line(g, 24, 26 + i * 9, 208, 26 + i * 9, INK, 1);
     ellipse(g, 84, 62, 11, 8, INK);
     line(g, 94, 62, 94, 22, INK, 3);
     curve(g, 94, 22, 112, 26, 112, 42, INK, 3);
-    ellipse(g, 150, 54, 9, 7, '#b3402a');
-    line(g, 158, 54, 158, 22, '#b3402a', 3);
-    circle(g, 158, 22, 3, '#b3402a');
-  },
-
-  sticky(g) {
-    g.save();
-    g.translate(116, 50);
-    g.rotate(-0.08);
-    rect(g, -42, -32, 84, 68, '#f2c94c');
-    poly(g, [[42, -32], [42, -14], [24, -32]], '#d4a017');
-    line(g, -30, -12, 30, -12, INK, 2);
-    line(g, -30, 2, 30, 2, INK, 2);
-    line(g, -30, 16, 12, 16, INK, 2);
-    g.restore();
   },
 
   money(g) {
@@ -383,26 +311,15 @@ const ART = {
     rrect(g, 96, 84, 40, 10, 14, '#e8b48c');
   },
 
-  singer(g) {
-    circle(g, 84, 40, 14, '#2b5ea7');
-    rect(g, 80, 52, 8, 30, '#2b5ea7');
-    line(g, 84, 82, 84, 94, INK, 3);
-    line(g, 72, 94, 96, 94, INK, 3);
-    poly(g, [[150, 18], [156, 30], [169, 31], [159, 40], [163, 53], [150, 46], [137, 53], [141, 40], [131, 31], [144, 30]], '#f2c94c');
-    ellipse(g, 178, 66, 8, 6, INK);
-    line(g, 184, 66, 184, 38, INK, 3);
-    ellipse(g, 202, 58, 6, 5, '#b3402a');
-    line(g, 207, 58, 207, 34, '#b3402a', 3);
-  },
-
   metalnail(g) {
     rect(g, 30, 76, 172, 12, '#a9803e');
     g.save();
-    g.translate(116, 50);
-    g.rotate(-0.5);
-    rect(g, -7, -34, 14, 68, '#8b93a3');
-    rect(g, -14, -42, 28, 12, '#6f7686');
-    poly(g, [[-7, 34], [7, 34], [0, 48]], '#6f7686');
+    g.translate(116, 56);
+    g.rotate(-0.35);
+    // A short, broad-headed upholstery tack, not a long nail.
+    rect(g, -6, -16, 12, 32, '#8b93a3');
+    rect(g, -18, -26, 36, 12, '#6f7686');
+    poly(g, [[-6, 16], [6, 16], [0, 26]], '#6f7686');
     g.restore();
     line(g, 170, 20, 178, 12, '#f2c94c', 3);
     line(g, 184, 26, 194, 22, '#f2c94c', 3);
@@ -427,19 +344,6 @@ const ART = {
     circle(g, 96, 62, 4, '#f6efdd');
   },
 
-  curtain(g) {
-    poly(g, [[0, 0], [52, 0], [40, 92], [0, 92]], '#b3402a');
-    poly(g, [[232, 0], [180, 0], [192, 92], [232, 92]], '#b3402a');
-    line(g, 52, 0, 40, 92, '#7e2a1c', 3);
-    line(g, 180, 0, 192, 92, '#7e2a1c', 3);
-    // A performer taking a bow: head down, back arched, coat tails.
-    circle(g, 116, 44, 12, '#e8b48c');
-    curve(g, 96, 62, 116, 48, 136, 62, INK, 12);
-    poly(g, [[96, 62], [116, 52], [136, 62], [142, 92], [90, 92]], INK);
-    line(g, 100, 92, 96, 98, INK, 3);
-    line(g, 132, 92, 136, 98, INK, 3);
-  },
-
   ribbon(g) {
     poly(g, [[110, 50], [52, 22], [52, 78]], '#e58bb1');
     poly(g, [[122, 50], [180, 22], [180, 78]], '#e58bb1');
@@ -448,17 +352,6 @@ const ART = {
     poly(g, [[124, 58], [136, 92], [122, 92]], '#e58bb1');
     circle(g, 76, 50, 4, '#fffaf0');
     circle(g, 156, 50, 4, '#fffaf0');
-  },
-
-  shoelace(g) {
-    poly(g, [[52, 62], [52, 44], [84, 36], [150, 44], [180, 62], [180, 76], [52, 76]], '#fffaf0');
-    rect(g, 52, 76, 128, 8, '#b3402a');
-    ellipse(g, 100, 32, 14, 8, '#f2c94c');
-    ellipse(g, 128, 32, 14, 8, '#f2c94c');
-    circle(g, 114, 36, 6, '#e9a13b');
-    line(g, 92, 40, 78, 52, '#e9a13b', 3);
-    line(g, 136, 40, 150, 52, '#e9a13b', 3);
-    line(g, 60, 44, 60, 62, '#d8cdb4', 2);
   },
 
   lamp(g) {
@@ -471,17 +364,6 @@ const ART = {
     line(g, 172, 52, 192, 52, '#f2c94c', 3);
     line(g, 168, 64, 186, 76, '#f2c94c', 3);
     rect(g, 40, 88, 40, 6, '#d8cdb4');
-  },
-
-  candle(g) {
-    circle(g, 116, 34, 22, 'rgba(242, 201, 76, 0.35)');
-    poly(g, [[116, 8], [126, 26], [116, 34], [106, 26]], '#f2a541');
-    poly(g, [[116, 16], [121, 28], [116, 32], [111, 28]], '#f2c94c');
-    line(g, 116, 34, 116, 40, INK, 2);
-    rect(g, 102, 40, 28, 46, '#fffaf0');
-    line(g, 102, 40, 130, 40, '#d8cdb4', 2);
-    line(g, 102, 58, 130, 58, '#d8cdb4', 2);
-    ellipse(g, 116, 90, 34, 6, '#c9b18a');
   },
 
   torchfire(g) {
@@ -498,18 +380,6 @@ const ART = {
     circle(g, 186, 40, 2, '#f2a541');
   },
 
-  flashlight(g) {
-    g.save();
-    g.translate(116, 52);
-    g.rotate(-0.15);
-    poly(g, [[-84, -14], [-40, -14], [-40, 14], [-84, 14]], INK);
-    poly(g, [[-40, -20], [-8, -26], [-8, 26], [-40, 20]], '#3d444f');
-    circle(g, -4, 0, 12, '#f2c94c');
-    circle(g, -62, -8, 5, '#b3402a');
-    g.restore();
-    poly(g, [[124, 32], [208, 12], [208, 72], [124, 72]], 'rgba(242, 201, 76, 0.45)');
-  },
-
   fountainpen(g) {
     g.save();
     g.translate(116, 50);
@@ -520,18 +390,6 @@ const ART = {
     line(g, 0, -44, 0, -26, INK, 2);
     g.restore();
     poly(g, [[176, 78], [182, 88], [176, 94], [170, 88]], '#2b5ea7');
-  },
-
-  playpen(g) {
-    for (let x = 48; x <= 184; x += 17) line(g, x, 18, x, 82, '#8a6d2b', 4);
-    line(g, 40, 18, 192, 18, '#8a6d2b', 5);
-    line(g, 40, 82, 192, 82, '#8a6d2b', 5);
-    circle(g, 116, 58, 16, '#e8b48c');
-    poly(g, [[100, 48], [116, 34], [132, 48], [128, 38], [104, 38]], '#b3402a');
-    circle(g, 110, 56, 2, INK);
-    circle(g, 122, 56, 2, INK);
-    curve(g, 110, 64, 116, 68, 122, 64, INK, 2);
-    ellipse(g, 116, 88, 22, 8, '#2b5ea7');
   },
 
   pigpen(g) {
@@ -561,8 +419,9 @@ const ART = {
     circle(g, 116, 54, 18, '#7a4a21');
     circle(g, 116, 54, 8, INK);
     circle(g, 122, 48, 3, '#fffaf0');
-    circle(g, 150, 32, 7, '#b3402a');
-    line(g, 150, 32, 150, 22, '#b3402a', 2);
+    // The sore bump sits on the lower lid, clear of the stamp corner.
+    circle(g, 150, 74, 7, '#b3402a');
+    line(g, 150, 74, 150, 84, '#b3402a', 2);
     line(g, 88, 30, 84, 20, INK, 2);
     line(g, 116, 24, 116, 14, INK, 2);
     line(g, 144, 30, 148, 20, INK, 2);
@@ -584,47 +443,6 @@ const ART = {
     line(g, 60, 52, 100, 52, '#6f675a', 2);
   },
 
-  draught(g) {
-    rect(g, 56, 12, 96, 76, '#7fb6c9');
-    rect(g, 64, 20, 38, 28, '#bfe3f0');
-    rect(g, 106, 20, 38, 28, '#bfe3f0');
-    rect(g, 64, 52, 38, 28, '#bfe3f0');
-    rect(g, 106, 52, 38, 28, '#bfe3f0');
-    line(g, 56, 12, 152, 12, INK, 4);
-    line(g, 56, 88, 152, 88, INK, 4);
-    curve(g, 164, 30, 186, 38, 200, 28, '#e58bb1', 6);
-    curve(g, 164, 52, 188, 60, 202, 50, '#e58bb1', 6);
-    curve(g, 164, 74, 186, 82, 200, 72, '#e58bb1', 6);
-    line(g, 44, 20, 44, 84, '#e58bb1', 5);
-  },
-
-  bankdraft(g) {
-    rrect(g, 48, 16, 136, 68, 4, '#fffaf0');
-    g.strokeStyle = INK;
-    g.lineWidth = 2;
-    g.strokeRect(48, 16, 136, 68);
-    text(g, 'DRAFT', 116, 30, 15, INK);
-    line(g, 60, 42, 172, 42, '#6f675a', 2);
-    line(g, 60, 54, 150, 54, '#6f675a', 2);
-    line(g, 60, 66, 130, 66, '#6f675a', 2);
-    circle(g, 160, 68, 11, '#b3402a');
-    text(g, '★', 160, 69, 13, '#fffaf0');
-    curve(g, 62, 78, 74, 72, 86, 78, INK, 2);
-  },
-
-  cheque(g) {
-    rrect(g, 40, 18, 152, 64, 4, '#d9efe9');
-    g.strokeStyle = INK;
-    g.lineWidth = 2;
-    g.strokeRect(40, 18, 152, 64);
-    line(g, 52, 36, 130, 36, '#6f675a', 2);
-    line(g, 52, 50, 150, 50, '#6f675a', 2);
-    rrect(g, 136, 58, 44, 16, 2, '#fffaf0');
-    text(g, '$120', 158, 66, 11, INK);
-    curve(g, 56, 72, 68, 66, 80, 72, INK, 2);
-    text(g, 'PAY TO THE BEARER', 116, 27, 8, '#6f675a');
-  },
-
   skyline(g) {
     rect(g, 28, 44, 28, 48, '#3d444f');
     rect(g, 62, 30, 32, 62, '#2b3542');
@@ -644,23 +462,16 @@ const ART = {
     for (let x = 104; x <= 124; x += 7) line(g, x, 66, x, 86, INK, 2);
   },
 
-  lettera(g) {
-    text(g, 'A', 108, 52, 72, INK, 'bold 72px Georgia, serif');
-    text(g, 'a', 168, 66, 30, '#6f675a', 'bold 30px Georgia, serif');
-    line(g, 62, 88, 154, 88, '#b3402a', 4);
-    line(g, 154, 88, 146, 82, '#b3402a', 4);
-    line(g, 154, 88, 146, 94, '#b3402a', 4);
-  },
-
   vault(g) {
     rrect(g, 52, 16, 128, 72, 8, '#6f7686');
     rrect(g, 60, 24, 112, 56, 5, '#8b93a3');
-    circle(g, 116, 52, 20, '#d8cdb4');
-    ring(g, 116, 52, 20, INK, 3);
-    circle(g, 116, 52, 6, INK);
+    text(g, 'RESERVE', 116, 32, 9, INK);
+    circle(g, 116, 54, 20, '#d8cdb4');
+    ring(g, 116, 54, 20, INK, 3);
+    circle(g, 116, 54, 6, INK);
     for (let k = 0; k < 4; k += 1) {
       const a = (k / 4) * Math.PI * 2;
-      line(g, 116 + Math.cos(a) * 8, 52 + Math.sin(a) * 8, 116 + Math.cos(a) * 16, 52 + Math.sin(a) * 16, INK, 3);
+      line(g, 116 + Math.cos(a) * 8, 54 + Math.sin(a) * 8, 116 + Math.cos(a) * 16, 54 + Math.sin(a) * 16, INK, 3);
     }
     rect(g, 66, 88, 28, 8, '#f2c94c');
     rect(g, 102, 88, 28, 8, '#f2c94c');
@@ -668,22 +479,253 @@ const ART = {
     line(g, 60, 24, 60, 80, INK, 2);
   },
 
-  charity(g) {
-    rrect(g, 78, 40, 76, 48, 6, '#b3402a');
-    rect(g, 104, 34, 24, 8, INK);
-    circle(g, 92, 24, 8, '#f2c94c');
-    circle(g, 116, 14, 8, '#f2c94c');
-    circle(g, 140, 24, 8, '#f2c94c');
-    text(g, '$', 92, 25, 11, '#8a6d2b');
-    text(g, '$', 116, 15, 11, '#8a6d2b');
-    text(g, '$', 140, 25, 11, '#8a6d2b');
-    // A heart on the box.
-    g.fillStyle = '#fffaf0';
+  suitcase(g) {
+    rrect(g, 66, 24, 100, 62, 8, '#7a4a21');
+    line(g, 100, 24, 100, 86, '#4a2f16', 4);
+    line(g, 132, 24, 132, 86, '#4a2f16', 4);
+    rect(g, 104, 14, 24, 10, '#4a2f16');
+    rrect(g, 66, 48, 100, 12, 2, '#8a5a2b');
+    rect(g, 66, 86, 100, 6, '#4a2f16');
+    circle(g, 82, 92, 5, INK);
+    circle(g, 150, 92, 5, INK);
+  },
+
+  boardgame(g) {
+    rrect(g, 46, 16, 140, 68, 6, '#7a4a21');
+    for (let r = 0; r < 4; r += 1) {
+      for (let c = 0; c < 7; c += 1) {
+        if ((r + c) % 2 === 0) rect(g, 54 + c * 18, 24 + r * 14, 18, 14, '#f6efdd');
+      }
+    }
+    circle(g, 72, 31, 7, '#b3402a');
+    circle(g, 126, 45, 7, '#2b5ea7');
+    circle(g, 162, 59, 7, '#2e7d32');
+    rrect(g, 188, 60, 20, 20, 3, '#fffaf0');
+    circle(g, 193, 65, 2, INK);
+    circle(g, 203, 65, 2, INK);
+    circle(g, 198, 70, 2, INK);
+    circle(g, 193, 75, 2, INK);
+    circle(g, 203, 75, 2, INK);
+  },
+
+  deer(g) {
+    ellipse(g, 108, 64, 48, 24, '#a9803e');
+    line(g, 88, 84, 84, 98, '#a9803e', 5);
+    line(g, 128, 84, 132, 98, '#a9803e', 5);
+    curve(g, 148, 52, 164, 34, 168, 22, '#a9803e', 9);
+    ellipse(g, 172, 16, 14, 9, '#a9803e');
+    poly(g, [[180, 12], [192, 18], [180, 22]], '#a9803e');
+    // Antlers.
+    line(g, 164, 8, 156, -2, '#7a4a21', 3);
+    line(g, 168, 6, 176, -4, '#7a4a21', 3);
+    line(g, 156, -2, 148, 2, '#7a4a21', 2);
+    circle(g, 176, 14, 2, INK);
+    curve(g, 66, 70, 54, 64, 56, 54, '#fffaf0', 4);
+  },
+
+  skilift(g) {
+    line(g, 16, 22, 216, 14, INK, 3);
+    line(g, 60, 21, 60, 40, INK, 3);
+    line(g, 150, 18, 150, 40, INK, 3);
+    // Two chairs on the cable.
+    rrect(g, 44, 40, 32, 26, 4, '#2b5ea7');
+    rrect(g, 44, 40, 32, 8, 4, '#1d426f');
+    rrect(g, 134, 40, 32, 26, 4, '#b3402a');
+    rrect(g, 134, 40, 32, 8, 4, '#7e2a1c');
+    line(g, 60, 66, 60, 84, INK, 3);
+    line(g, 150, 66, 150, 84, INK, 3);
+    poly(g, [[20, 96], [60, 82], [100, 96]], '#eef1f5');
+    poly(g, [[130, 96], [170, 82], [210, 96]], '#eef1f5');
+  },
+
+  hose(g) {
+    ring(g, 104, 52, 32, '#2e7d32', 9);
+    ring(g, 104, 52, 20, '#2e7d32', 9);
+    ring(g, 104, 52, 8, '#2e7d32', 9);
+    line(g, 136, 52, 168, 34, '#2e7d32', 9);
+    rect(g, 166, 22, 22, 12, '#8b93a3');
+    circle(g, 192, 28, 4, '#6f7686');
+    line(g, 56, 92, 152, 92, '#d8cdb4', 4);
+  },
+
+  coppercoil(g) {
+    rect(g, 52, 34, 128, 34, '#8a6d2b');
+    for (let x = 60; x <= 172; x += 12) line(g, x, 34, x, 68, '#e9a13b', 6);
+    rect(g, 40, 30, 14, 42, '#6f7686');
+    rect(g, 178, 30, 14, 42, '#6f7686');
+    curve(g, 40, 40, 24, 30, 24, 52, '#e9a13b', 4);
+    curve(g, 192, 60, 208, 70, 208, 48, '#e9a13b', 4);
+  },
+
+  playbill(g) {
+    rrect(g, 72, 8, 88, 84, 4, '#fffaf0');
+    g.strokeStyle = '#b3402a';
+    g.lineWidth = 3;
+    g.strokeRect(72, 8, 88, 84);
+    poly(g, [[116, 16], [119, 24], [127, 25], [121, 31], [123, 39], [116, 35], [109, 39], [111, 31], [105, 25], [113, 24]], '#f2c94c');
+    line(g, 84, 52, 148, 52, INK, 2);
+    line(g, 84, 62, 148, 62, '#6f675a', 2);
+    line(g, 84, 72, 128, 72, '#6f675a', 2);
+    line(g, 84, 82, 148, 82, '#6f675a', 2);
+  },
+
+  sailboat(g) {
+    line(g, 116, 12, 116, 66, INK, 4);
+    poly(g, [[116, 16], [116, 56], [152, 56]], '#fffaf0');
+    poly(g, [[112, 20], [112, 52], [82, 52]], '#e58bb1');
+    poly(g, [[92, 66], [140, 66], [128, 82], [104, 82]], '#7a4a21');
+    curve(g, 60, 88, 90, 82, 120, 88, '#7fb6c9', 4);
+    curve(g, 130, 88, 160, 82, 196, 88, '#7fb6c9', 4);
+    poly(g, [[116, 12], [132, 16], [116, 20]], '#b3402a');
+  },
+
+  speedometer(g) {
+    circle(g, 116, 54, 40, '#fffaf0');
+    ring(g, 116, 54, 40, INK, 4);
+    for (let k = 0; k <= 8; k += 1) {
+      const a = Math.PI * (1 + (k / 8));
+      line(g, 116 + Math.cos(a) * 32, 54 + Math.sin(a) * 32, 116 + Math.cos(a) * 38, 54 + Math.sin(a) * 38, INK, 2);
+    }
+    line(g, 116, 54, 88, 34, '#b3402a', 4);
+    circle(g, 116, 54, 5, INK);
+    text(g, 'kn', 116, 76, 11, INK);
+  },
+
+  woodknot(g) {
+    rrect(g, 28, 22, 176, 56, 6, '#c98f4e');
+    line(g, 28, 34, 204, 34, '#a9803e', 2);
+    line(g, 28, 66, 204, 66, '#a9803e', 2);
+    ellipse(g, 116, 50, 22, 14, '#7a4a21');
+    ellipse(g, 116, 50, 14, 9, '#5a3a1e');
+    ellipse(g, 116, 50, 6, 4, '#3d2a12');
+    line(g, 40, 44, 88, 44, '#a9803e', 2);
+    line(g, 144, 56, 196, 56, '#a9803e', 2);
+  },
+
+  torchsong(g) {
+    circle(g, 84, 40, 14, '#2b5ea7');
+    rect(g, 80, 52, 8, 30, '#2b5ea7');
+    line(g, 84, 82, 84, 94, INK, 3);
+    line(g, 72, 94, 96, 94, INK, 3);
+    // A heart and a note: a torch song.
+    g.fillStyle = '#b3402a';
     g.beginPath();
-    g.moveTo(116, 80);
-    g.bezierCurveTo(96, 62, 100, 48, 116, 58);
-    g.bezierCurveTo(132, 48, 136, 62, 116, 80);
+    g.moveTo(160, 62);
+    g.bezierCurveTo(142, 46, 146, 32, 160, 40);
+    g.bezierCurveTo(174, 32, 178, 46, 160, 62);
     g.fill();
+    ellipse(g, 196, 40, 7, 5, INK);
+    line(g, 202, 40, 202, 14, INK, 3);
+    line(g, 128, 20, 140, 8, '#f2c94c', 3);
+    line(g, 128, 32, 142, 24, '#f2c94c', 3);
+  },
+
+  welding(g) {
+    g.save();
+    g.translate(92, 60);
+    g.rotate(-0.5);
+    rect(g, -8, -30, 16, 52, '#3d444f');
+    rect(g, -12, -38, 24, 10, '#6f7686');
+    g.restore();
+    poly(g, [[84, 22], [96, 8], [108, 22], [96, 30]], '#bfe3f0');
+    poly(g, [[90, 18], [96, 10], [102, 18], [96, 24]], '#fffaf0');
+    circle(g, 60, 18, 3, '#f2a541');
+    circle(g, 130, 12, 3, '#f2a541');
+    circle(g, 150, 28, 2, '#f2a541');
+    line(g, 150, 84, 190, 84, '#d8cdb4', 4);
+    line(g, 156, 78, 184, 78, '#d8cdb4', 3);
+  },
+
+  messyroom(g) {
+    rrect(g, 36, 56, 110, 30, 6, '#3d5a80');
+    rect(g, 36, 48, 34, 12, '#fffaf0');
+    rect(g, 146, 56, 50, 30, 6, '#7a4a21');
+    circle(g, 60, 30, 9, '#b3402a');
+    circle(g, 176, 24, 9, '#2e7d32');
+    rrect(g, 120, 26, 34, 18, 3, '#f2c94c');
+    line(g, 124, 34, 150, 34, INK, 2);
+    poly(g, [[196, 44], [204, 60], [196, 76], [188, 60]], '#e58bb1');
+    line(g, 40, 92, 192, 92, '#d8cdb4', 3);
+  },
+
+  checklist(g) {
+    rrect(g, 76, 10, 80, 80, 6, '#fffaf0');
+    g.strokeStyle = INK;
+    g.lineWidth = 2;
+    g.strokeRect(76, 10, 80, 80);
+    rect(g, 104, 6, 24, 12, '#8b93a3');
+    for (const [y, done] of [[30, true], [50, true], [70, false]]) {
+      rect(g, 86, y - 6, 12, 12, done ? '#2e7d32' : '#d8cdb4');
+      if (done) {
+        line(g, 88, y, 92, y + 4, '#fffaf0', 2);
+        line(g, 92, y + 4, 97, y - 5, '#fffaf0', 2);
+      }
+      line(g, 106, y, 146, y, '#6f675a', 2);
+    }
+  },
+
+  chessking(g) {
+    for (let r = 0; r < 4; r += 1) {
+      for (let c = 0; c < 4; c += 1) {
+        rect(g, 40 + c * 18, 28 + r * 18, 18, 18, (r + c) % 2 === 0 ? '#f6efdd' : INK);
+      }
+    }
+    g.strokeStyle = INK;
+    g.lineWidth = 2;
+    g.strokeRect(40, 28, 72, 72);
+    // The king, standing on the board's edge.
+    ellipse(g, 168, 84, 24, 8, '#f2c94c');
+    rect(g, 156, 46, 24, 38, '#f2c94c');
+    line(g, 168, 40, 168, 26, '#f2c94c', 5);
+    line(g, 160, 33, 176, 33, '#f2c94c', 5);
+    circle(g, 168, 46, 12, '#e9a13b');
+  },
+
+  bankcheck(g) {
+    rrect(g, 40, 18, 152, 64, 4, '#fffaf0');
+    g.strokeStyle = INK;
+    g.lineWidth = 2;
+    g.strokeRect(40, 18, 152, 64);
+    text(g, 'PAY TO', 76, 30, 9, '#6f675a');
+    line(g, 96, 30, 176, 30, '#6f675a', 2);
+    line(g, 52, 46, 150, 46, '#6f675a', 2);
+    rrect(g, 140, 56, 40, 16, 2, '#d9efe9');
+    text(g, '$120', 160, 64, 11, INK);
+    circle(g, 62, 66, 10, '#b3402a');
+    text(g, '$', 62, 67, 11, '#fffaf0');
+    curve(g, 52, 76, 64, 70, 76, 76, INK, 2);
+  },
+
+  fundchart(g) {
+    line(g, 40, 88, 196, 88, INK, 3);
+    line(g, 40, 88, 40, 14, INK, 3);
+    line(g, 48, 78, 88, 66, '#2e7d32', 4);
+    line(g, 88, 66, 124, 46, '#2e7d32', 4);
+    line(g, 124, 46, 168, 26, '#2e7d32', 4);
+    circle(g, 168, 26, 6, '#2e7d32');
+    circle(g, 176, 66, 9, '#f2c94c');
+    text(g, '$', 176, 67, 11, '#8a6d2b');
+    circle(g, 192, 74, 9, '#f2c94c');
+    text(g, '$', 192, 75, 11, '#8a6d2b');
+  },
+
+  project(g) {
+    // A jar being filled with coins: a project getting funded.
+    rrect(g, 82, 40, 68, 50, 8, '#bfe3f0');
+    g.strokeStyle = INK;
+    g.lineWidth = 2;
+    g.strokeRect(82, 40, 68, 50);
+    circle(g, 104, 22, 8, '#f2c94c');
+    circle(g, 128, 14, 8, '#f2c94c');
+    circle(g, 150, 24, 8, '#f2c94c');
+    text(g, '$', 104, 23, 10, '#8a6d2b');
+    text(g, '$', 128, 15, 10, '#8a6d2b');
+    text(g, '$', 150, 25, 10, '#8a6d2b');
+    // A sprout growing out of the jar.
+    line(g, 116, 40, 116, 22, '#2e7d32', 3);
+    ellipse(g, 106, 26, 8, 4, '#2e7d32');
+    ellipse(g, 126, 22, 8, 4, '#2e7d32');
+    ellipse(g, 116, 78, 30, 8, '#f2c94c');
   },
 };
 
